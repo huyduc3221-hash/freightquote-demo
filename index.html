@@ -1257,7 +1257,7 @@ const sampleMsgs=[
 function seedFile(k,variant){
  const f=w.files[k],barge=variant==='barge',second=k==='B';
  const r=(id)=>({...emptyCargo(),id,qty:'1',l:'1',w:'1',h:'1.2',mass:'800',unit:'kg'});
- Object.assign(f.form,{origin:barge?'Cần Thơ':'Hải Phòng',destination:barge?'Cái Mép':second?'Hong Kong':'Singapore',scope:barge?'Through barge and onward connection':'CFS-to-CFS',mode:barge?'MULTI':'LCL',ready:'2026-10-15',rows:[r('pallet_1'),r('pallet_2')],constraint:w.multi?(second?'Budget cap · concessions require officer approval':'Singapore delivery deadline') :''});
+ Object.assign(f.form,{origin:barge?'Cần Thơ':'Hải Phòng',destination:barge?'Cái Mép':'Singapore',scope:barge?'Through barge and onward connection':'CFS-to-CFS',mode:barge?'MULTI':'LCL',ready:'2026-10-15',rows:[r('pallet_1'),r('pallet_2')],constraint:w.multi?(second?'Budget cap · concessions require officer approval':'Singapore delivery deadline') :''});
  lockFacts(f,'Constructed example intake');
  f.rate={id:barge?'EX-BARGE-THROUGH':'EX-LCL-'+k,owner:'Example rate owner',from:'2026-10-01',expiry:'2026-10-16T12:00',trigger:'receipt',lines:templates(f.form.mode)};
  if(!barge){f.rate.lines[0].name='DHL Ocean LCL';f.rate.lines[1].name='Tan Cang CFS handling';}
